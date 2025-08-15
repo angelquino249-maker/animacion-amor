@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animación de Amor Ultra Deluxe</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: url('https://images.unsplash.com/photo-1524678606370-8b3b8d7261a2?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+  }
+
+  .element {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    animation: float 2.5s ease-out forwards;
+    pointer-events: none;
+  }
+
+  .heart {
+    background-image: url('https://i.postimg.cc/7Zf2q4rT/corazon.png');
+  }
+
+  .star {
+    background-image: url('https://i.postimg.cc/8kZf3YvZ/estrella.png');
+  }
+
+  .flower {
+    background-image: url('https://i.postimg.cc/3w6R13RZ/flor.png');
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0) scale(1) rotate(0deg);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(-75px) scale(1.2) rotate(15deg);
+    }
+    100% {
+      transform: translateY(-180px) scale(1.4) rotate(-15deg);
+      opacity: 0;
+    }
+  }
+
+  .message {
+    position: absolute;
+    font-size: 18px;
+    font-weight: bold;
+    animation: fadeZoom 2.5s ease-out forwards;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 4px 8px;
+    border-radius: 12px;
+  }
+
+  @keyframes fadeZoom {
+    0% {
+      transform: scale(0.5) translateY(0);
+      opacity: 1;
+      color: #ff007f;
+    }
+    50% {
+      color: #ff4081;
+    }
+    100% {
+      transform: scale(1.5) translateY(-120px);
+      opacity: 0;
+      color: #ff80ab;
+    }
+  }
+</style>
+</head>
+<body>
+
+<script>
+  const mensajes = [
+    "Eres increíble ❤️", "Pienso en ti siempre 😘", "Tu sonrisa ilumina mi día 😊",
+    "Eres mi razón de felicidad 💕", "Te quiero muchísimo ❤️", "Contigo todo es mejor 💖",
+    "Eres mi mundo 🌎❤️", "Mi corazón es tuyo 💘", "Cada momento contigo es mágico ✨",
+    "Nunca dejes de sonreír 😍", "Eres un sueño hecho realidad 🌟", "Siempre me haces feliz 😄",
+    "Eres pura luz en mi vida 🌈", "Gracias por existir 💝", "Mi vida es mejor contigo 💞",
+    "Eres mi pensamiento favorito 💭❤️", "Siempre me haces sonreír 😁", "Eres la razón de mi alegría 😘",
+    "Cada día me gustas más ❤️", "Tu felicidad es mi prioridad 💖", "Eres simplemente perfecta 🌸",
+    "Mi corazón late por ti 💓", "Eres la chispa de mi vida 🔥", "Nunca te olvidaré 💘",
+    "Eres única en el mundo 🌎💖", "Eres la flor más bonita 🌺", "Haces mi mundo color de rosa 🌸",
+    "Eres mi estrella brillante ⭐", "Cada día a tu lado es un regalo 🎁"
+  ];
+
+  const figuras = ['heart', 'star', 'flower'];
+
+  function crearElemento(x, y) {
+    // Figura animada
+    const tipo = figuras[Math.floor(Math.random() * figuras.length)];
+    const elem = document.createElement('div');
+    elem.className = `element ${tipo}`;
+    elem.style.left = x - 20 + 'px';
+    elem.style.top = y - 20 + 'px';
+    document.body.appendChild(elem);
+    setTimeout(() => elem.remove(), 2500);
+
+    // Mensaje bonito
+    const message = document.createElement('div');
+    message.className = 'message';
+    message.style.left = x + 'px';
+    message.style.top = y + 'px';
+    message.textContent = mensajes[Math.floor(Math.random() * mensajes.length)];
+    document.body.appendChild(message);
+    setTimeout(() => message.remove(), 2500);
+  }
+
+  // Evento click y toque
+  document.addEventListener('click', (e) => crearElemento(e.clientX, e.clientY));
+  document.addEventListener('touchstart', (e) => {
+    const touch = e.touches[0];
+    crearElemento(touch.clientX, touch.clientY);
+  });
+</script>
+
+</body>
+</html>
